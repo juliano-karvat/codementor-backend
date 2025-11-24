@@ -1,0 +1,61 @@
+-- ===========================================
+-- POPULAR BANCO – CodeMentor
+-- ===========================================
+
+-- ---------- Usuário ----------
+INSERT INTO usuarios (nome, email, senha_hash)
+VALUES ('Usuário Teste', 'teste@teste.com', 
+        '$2b$12$GhwjCWhhrBzQ1vR8qbRnSeY8mCFL7iOcJ6ZeJyVgF4uU7jOQePpXm'); 
+-- senha: 123456
+
+-- ---------- Temas ----------
+INSERT INTO temas (nome, descricao) VALUES
+('Matemática Básica', 'Operações, equações e problemas fundamentais.'),
+('Álgebra', 'Equações, variáveis, expressões algébricas.'),
+('Python', 'Introdução à programação com Python.'),
+('Banco de Dados', 'SQL, tabelas, relacionamentos, consultas.');
+
+-- ---------- Materiais ----------
+INSERT INTO materiais_estudo (titulo, descricao, tipo_material, url, tema_id)
+VALUES
+('Video: Introdução ao Segundo Grau', 'Explicação visual detalhada', 'video', 'https://youtube.com/x1', 2),
+('PDF: Guia de Equações', 'Resumo teórico', 'pdf', 'https://servidor.com/eq.pdf', 2),
+('Curso Python Básico', 'Curso introdutório gratuito', 'link', 'https://youtube.com/py', 3);
+
+-- ---------- Quizzes ----------
+INSERT INTO quizzes (titulo, tema_id)
+VALUES
+('Quiz de Álgebra – Nível 1', 2),
+('Quiz Python Básico', 3);
+
+-- ---------- Perguntas ----------
+INSERT INTO perguntas (quiz_id, enunciado)
+VALUES
+(1, 'Qual é o valor de x em: 2x + 4 = 10?'),
+(1, 'Resolva: x^2 - 9 = 0'),
+(2, 'Qual função imprime algo na tela em Python?'),
+(2, 'Como declarar uma variável chamada idade?');
+
+-- ---------- Opções ----------
+-- P1
+INSERT INTO opcoes (pergunta_id, texto, correta) VALUES
+(1, 'x = 2', false),
+(1, 'x = 3', true),
+(1, 'x = 4', false);
+
+-- P2
+INSERT INTO opcoes (pergunta_id, texto, correta) VALUES
+(2, 'x = 3 ou x = -3', true),
+(2, 'x = 9', false);
+
+-- P3
+INSERT INTO opcoes (pergunta_id, texto, correta) VALUES
+(3, 'mostrar()', false),
+(3, 'imprimir()', false),
+(3, 'print()', true);
+
+-- P4
+INSERT INTO opcoes (pergunta_id, texto, correta) VALUES
+(4, 'var idade = 10', false),
+(4, 'idade = 10', true),
+(4, 'int idade = 10', false);

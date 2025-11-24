@@ -1,0 +1,86 @@
+DROP TABLE IF EXISTS recomendacoes CASCADE;
+DROP TABLE IF EXISTS desempenhos CASCADE;
+DROP TABLE IF EXISTS respostas CASCADE;
+DROP TABLE IF EXISTS opcoes CASCADE;
+DROP TABLE IF EXISTS perguntas CASCADE;
+DROP TABLE IF EXISTS quizzes CASCADE;
+DROP TABLE IF EXISTS materiais_estudo CASCADE;
+DROP TABLE IF EXISTS temas CASCADE;
+DROP TABLE IF EXISTS usuarios CASCADE;
+DROP TYPE IF EXISTS tipo_material CASCADE;
+
+CREATE TABLE usuarios (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(200) NOT NULL,
+    email VARCHAR(200) NOT NULL UNIQUE,
+    senha_hash VARCHAR(255) NOT NULL,
+    criado_em TIMESTAMP DEFAULT NOW(),
+    atualizado_em TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE temas (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(200) NOT NULL,
+    descricao TEXT
+);
+
+CREATE TYPE tipo_material AS ENUM ('video', 'pdf', 'link');
+
+CREATE TABLE materiais_estudo (
+    id SERIAL PRIMARY KEY,
+    titulo VARCHAR(255) NOT NULL,
+    descricao TEXT,
+    tipo_material tipo_material NOT NULL,
+    url VARCHAR(500) NOT NULL,
+    tema_id INT NOT NULL REFERENCES temas(id),
+    criado_em TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE quizzes (
+    id SERIAL PRIMARY KEY,
+    titulo VARCHAR(255) NOT NULL,
+    tema_id INT NOT NULL REFERENCES temas(id),
+    criado_em TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE perguntas (
+    id SERIAL PRIMARY KEY,
+    quiz_id INT NOT NULL REFERENCES quizzes(id),
+    enunciado TEXT NOT NULL
+);
+
+CREATE TABLE opcoes (
+    id SERIAL PRIMARY KEY,
+    pergunta_id INT NOT NULL REFERENCES perguntas(id),
+    texto VARCHAR(500) NOT NULL,
+    correta BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE respostas (
+    id SERIAL PRIMARY KEY,
+    usuario_id INT NOT NULL REFERENCES usuarios(id),
+    pergunta_id INT NOT NULL REFERENCES perguntas(id),
+    opcao_id INT NOT NULL REFERENCES opcoes(id),
+    correta BOOLEAN NOT NULL,
+    respondido_em TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE desempenhos (
+    id SERIAL PRIMARY KEY,
+    usuario_id INT NOT NULL REFERENCES usuarios(id),
+    tema_id INT NOT NULL REFERENCES temas(id),
+    total_perguntas INT DEFAULT 0,
+    acertos INT DEFAULT 0,
+    erros INT DEFAULT 0,
+    percentual_acertos FLOAT DEFAULT 0.0,
+    atualizado_em TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE recomendacoes (
+    id SERIAL PRIMARY KEY,
+    usuario_id INT NOT NULL REFERENCES usuarios(id),
+    tema_id INT NOT NULL REFERENCES temas(id),
+    material_id INT NOT NULL REFERENCES materiais_estudo(id),
+    gerado_por VARCHAR(50) DEFAULT 'regra',
+    criado_em TIMESTAMP DEFAULT NOW()
+);
