@@ -1,0 +1,79 @@
+# ============================
+# PYTHON
+# ============================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.so
+
+# Virtual env
+.venv/
+env/
+venv/
+
+# Cache
+.cache/
+pytest_cache/
+pip-wheel-metadata/
+
+# ============================
+# Pycharm / IDE
+# ============================
+.idea/
+.vscode/
+
+# ============================
+# Logs
+# ============================
+*.log
+logs/
+
+# ============================
+# Config / Env
+# ============================
+.env
+*.env
+secret*.json
+
+# ============================
+# Build / Distribuição
+# ============================
+dist/
+build/
+*.egg-info/
+
+# ============================
+# Banco / Artefatos
+# ============================
+*.sqlite3
+alembic/versions/
+
+# ============================
+# Arquivos da IA
+# (contexto salvo para cada usuário)
+# ============================
+context_memory/
+*.bin
+*.pt
+*.pth
+
+# ============================
+# Sistema operacional
+# ============================
+.DS_Store
+Thumbs.db
+
+# ============================
+# Figma / Exportações
+# ============================
+*.png
+*.svg
+*.pdf
+
+# ============================
+# Node (caso o front esteja junto)
+# ============================
+node_modules/
+npm-debug.log

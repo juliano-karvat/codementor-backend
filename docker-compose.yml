@@ -1,0 +1,29 @@
+services:
+  api:
+    build: .
+    container_name: codementor_api
+    restart: always
+    env_file:
+      - .env        # aqui o .env é carregado corretamente
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    volumes:
+      - ./src:/app/src   # hot reload opcional
+
+  db:
+    image: postgres:15
+    container_name: codementor_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: codementor
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
